@@ -12,7 +12,7 @@
 在树莓派上运行：
 
 ```bash
-cd ~/genx320_test/caiji/multicolor_time_validation
+cd ~/genx320_codex/multicolor
 python3 capture_multicolor.py --brightness 0.20 --cycles 30
 ```
 
