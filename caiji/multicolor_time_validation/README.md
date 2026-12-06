@@ -22,3 +22,7 @@ python3 capture_multicolor.py --brightness 0.20 --cycles 30
 
 接线、灯板中心 4x4 区域和安全注意事项与 `../mono_time_validation` 相同。拍摄期间
 相机和物体应保持静止，并尽量隔离工频闪烁环境光。
+
+树莓派 rp1-cfe 平台可能不提供 SDK 的 `I_TriggerIn` 控制接口。程序识别到该平台后
+允许继续录制，但只有 RAW 中实际的 Trigger 数量和周期通过校验才会报告采集成功。
+其他平台缺少此接口时仍会退出。

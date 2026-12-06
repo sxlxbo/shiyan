@@ -98,13 +98,25 @@ def init_camera():
     device = initiate_device("")
     if not device or not device.get_i_events_stream():
         raise RuntimeError("未检测到可用的 GenX320 Events Stream")
+    configure_external_trigger(device)
+    return device
+
+
+def configure_external_trigger(device) -> None:
     trigger_in = device.get_i_trigger_in()
     if trigger_in is None:
-        raise RuntimeError("设备没有可用的 Trigger In")
+        hw = device.get_i_hw_identification()
+        integrator = hw.get_integrator() if hw is not None else ""
+        if integrator == "rp1-cfe":
+            print(
+                "检测到 rp1-cfe：插件未提供 I_TriggerIn，继续使用平台 EXTTRIG 数据流；"
+                "采集后仍须通过 RAW Trigger 数量与周期校验。"
+            )
+            return
+        raise RuntimeError(f"设备没有可用的 Trigger In（integrator={integrator!r}）")
     result = trigger_in.enable(TRIGGER_CHANNEL)
     if result is False:
         raise RuntimeError(f"无法启用 Trigger In 通道 {TRIGGER_CHANNEL}")
-    return device
 
 
 def verify_trigger_rises(raw_path: Path, expected: int, hold_us: int) -> list[int]:
